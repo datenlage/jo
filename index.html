@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenlage – Schweiz &amp; Welt</title>
+<meta name="description" content="Gesammelte öffentliche Daten: Suchtrends Schweiz, Femizide in der Schweiz und weltweit, Klima- und Umweltdaten.">
+<link rel="stylesheet" href="assets/lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="logo" href="#">Datenlage</a>
+    <nav>
+      <a href="#suchtrends">Suchtrends</a>
+      <a href="#femizide-ch">Femizide Schweiz</a>
+      <a href="#femizide-welt">Femizide weltweit</a>
+      <a href="#umwelt">Umwelt</a>
+      <a href="#quellen">Quellen</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============================== SUCHTRENDS ============================== -->
+  <section id="suchtrends" class="bereich">
+    <div class="bereich-kopf">
+      <h2>Was die Schweiz gerade sucht</h2>
+      <p class="stand" data-stand="trends"></p>
+    </div>
+    <p class="erklaerung">Begriffe, deren Suchvolumen bei Google in der Schweiz gerade stark steigt – nicht die absolut häufigsten Suchanfragen. Alle zwei Stunden aktualisiert.</p>
+    <div class="raster zwei">
+      <div class="karte">
+        <h3>Jetzt im Trend</h3>
+        <ol id="trends-aktuell" class="trendliste"></ol>
+      </div>
+      <div class="karte">
+        <div class="zeile-zwischen">
+          <h3>Rückblick</h3>
+          <select id="trends-zeitraum" aria-label="Zeitraum">
+            <option value="1">Gestern</option>
+            <option value="7" selected>Letzte 7 Tage</option>
+            <option value="30">Letzte 30 Tage</option>
+            <option value="90">Letzte 90 Tage</option>
+          </select>
+        </div>
+        <ol id="trends-rueckblick" class="trendliste kompakt"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FEMIZIDE CH ============================== -->
+  <section id="femizide-ch" class="bereich">
+    <div class="bereich-kopf">
+      <h2>Femizide in der Schweiz</h2>
+      <p class="stand" data-stand="femizide"></p>
+    </div>
+    <p class="erklaerung">Tötungen von Frauen und Mädchen, weil sie Frauen sind – meist durch (Ex-)Partner oder Familienangehörige. Jeder Fall ist anhand von Medienberichten oder Polizeimeldungen geprüft und verlinkt. Namen von Opfern und Tätern werden nicht veröffentlicht.</p>
+
+    <div class="kennzahlen" id="fem-kennzahlen"></div>
+
+    <div class="raster karte-gross">
+      <div class="karte ohne-rand">
+        <div class="zeile-zwischen filter">
+          <label>Jahr <select id="fem-jahr"></select></label>
+          <label class="haken"><input type="checkbox" id="fem-versuche" checked> Versuche zeigen</label>
+        </div>
+        <div id="fem-karte" class="leaflet-karte"></div>
+        <p class="legende"><span class="punkt rot"></span> Femizid <span class="punkt orange"></span> Versuchter Femizid · Hohle Punkte: nur Kanton bekannt</p>
+      </div>
+      <div class="karte">
+        <h3>Fälle pro Jahr</h3>
+        <div class="diagramm"><canvas id="fem-jahre"></canvas></div>
+        <h3 class="abstand">Beziehung Täter – Opfer</h3>
+        <div class="diagramm"><canvas id="fem-beziehung"></canvas></div>
+      </div>
+    </div>
+
+    <div class="karte">
+      <h3>Alle erfassten Fälle</h3>
+      <div class="tabelle-huelle">
+        <table class="tabelle" id="fem-tabelle">
+          <thead><tr><th>Datum</th><th>Ort</th><th>Opfer</th><th>Täter</th><th>Beziehung</th><th>Tatwaffe</th><th>Verfahren</th><th>Berichte</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="leer" id="fem-leer" hidden>Noch keine Fälle erfasst.</p>
+    </div>
+
+    <aside class="hilfe">
+      <strong>Hilfe bei Gewalt:</strong> Notfall Polizei <a href="tel:117">117</a> ·
+      Opferhilfe Schweiz: <a href="https://www.opferhilfe-schweiz.ch" target="_blank" rel="noopener">opferhilfe-schweiz.ch</a> ·
+      Die Dargebotene Hand <a href="tel:143">143</a> (rund um die Uhr, anonym)
+    </aside>
+  </section>
+
+  <!-- ============================== FEMIZIDE WELT ============================== -->
+  <section id="femizide-welt" class="bereich">
+    <div class="bereich-kopf">
+      <h2>Tötungen von Frauen weltweit</h2>
+      <p class="stand" data-stand="welt"></p>
+    </div>
+    <p class="erklaerung">Vorsätzliche Tötungen von Frauen pro 100'000 Frauen, neuestes verfügbares Jahr pro Land (UNODC). Eine einheitliche Femizid-Statistik nach Land gibt es weltweit nicht – diese Zahl umfasst alle Tötungen von Frauen und ist der beste vergleichbare Näherungswert. Land anklicken für den Verlauf.</p>
+    <div class="raster karte-gross">
+      <div class="karte ohne-rand">
+        <div id="welt-karte" class="leaflet-karte"></div>
+        <div class="legende" id="welt-legende"></div>
+      </div>
+      <div class="karte">
+        <h3 id="welt-titel">Höchste Raten</h3>
+        <div id="welt-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== UMWELT ============================== -->
+  <section id="umwelt" class="bereich">
+    <div class="bereich-kopf">
+      <h2>Klima &amp; Umwelt</h2>
+    </div>
+
+    <div class="raster zwei">
+      <div class="karte">
+        <div class="zeile-zwischen"><h3>CO₂ in der Atmosphäre</h3><span class="stand" data-stand="co2"></span></div>
+        <div class="grosszahl" id="co2-zahl"></div>
+        <div class="diagramm"><canvas id="co2-diagramm"></canvas></div>
+        <p class="quelle" id="co2-quelle"></p>
+      </div>
+      <div class="karte">
+        <div class="zeile-zwischen"><h3>Globale Temperatur</h3><span class="stand" data-stand="tglobal"></span></div>
+        <div class="grosszahl" id="tglobal-zahl"></div>
+        <div class="diagramm"><canvas id="tglobal-diagramm"></canvas></div>
+        <p class="quelle" id="tglobal-quelle"></p>
+      </div>
+      <div class="karte">
+        <div class="zeile-zwischen"><h3>Temperatur Schweiz</h3><span class="stand" data-stand="tch"></span></div>
+        <div class="orte" id="tch-aktuell"></div>
+        <h4>Zürich: Abweichung vom Monatsmittel 1991–2020</h4>
+        <div class="diagramm"><canvas id="tch-diagramm"></canvas></div>
+        <p class="quelle" id="tch-quelle"></p>
+      </div>
+      <div class="karte">
+        <div class="zeile-zwischen"><h3>Gletscher Schweiz</h3><span class="stand" data-stand="gletscher"></span></div>
+        <div class="grosszahl" id="gletscher-zahl"></div>
+        <div class="diagramm"><canvas id="gletscher-diagramm"></canvas></div>
+        <details><summary>Einzelne Gletscher im neuesten Messjahr</summary><ul id="gletscher-liste" class="liste-spalten"></ul></details>
+        <p class="quelle" id="gletscher-quelle"></p>
+      </div>
+      <div class="karte breit">
+        <div class="zeile-zwischen"><h3>Strompreis Schweiz (Börse, Day-Ahead)</h3><span class="stand" data-stand="strom"></span></div>
+        <div class="raster zwei innen">
+          <div><h4>Letzte 48 Stunden und morgen</h4><div class="diagramm"><canvas id="strom-stunden"></canvas></div></div>
+          <div><h4>Tagesmittel</h4><div class="diagramm"><canvas id="strom-tage"></canvas></div></div>
+        </div>
+        <p class="quelle" id="strom-quelle"></p>
+      </div>
+      <div class="karte">
+        <h3>Luftströmungen (Wind) – live</h3>
+        <div class="einbettung" data-src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km%2Fh&zoom=4&overlay=wind&product=ecmwf&level=surface&lat=46.8&lon=8.2"></div>
+        <p class="quelle">Windy.com (ECMWF-Modell) · <a href="https://earth.nullschool.net/#current/wind/surface/level/orthographic=8.2,46.8,1200" target="_blank" rel="noopener">Globus auf earth.nullschool.net</a></p>
+      </div>
+      <div class="karte">
+        <h3>Meeresströmungen – live</h3>
+        <div class="einbettung" data-src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricTemp=%C2%B0C&zoom=3&overlay=currents&level=surface&lat=40&lon=-30"></div>
+        <p class="quelle">Windy.com (Copernicus Marine) · <a href="https://earth.nullschool.net/#current/ocean/surface/currents/orthographic=-30,30,500" target="_blank" rel="noopener">Globus auf earth.nullschool.net</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== QUELLEN ============================== -->
+  <section id="quellen" class="bereich">
+    <div class="bereich-kopf"><h2>Quellen &amp; Datenstand</h2></div>
+    <div class="karte">
+      <table class="tabelle" id="status-tabelle">
+        <thead><tr><th>Datenquelle</th><th>Herkunft</th><th>Letzte erfolgreiche Aktualisierung</th><th>Zustand</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <p>Private, nicht-kommerzielle Datensammlung. Alle Daten stammen aus den genannten öffentlichen Quellen und werden automatisch abgerufen; Femizid-Fälle werden einzeln geprüft. Fehler oder Hinweise bitte melden.</p>
+</footer>
+
+<script src="assets/lib/leaflet/leaflet.js"></script>
+<script src="assets/lib/chart.umd.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
